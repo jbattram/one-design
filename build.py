@@ -1204,6 +1204,23 @@ def build_presentation(markdown_path: str, output_path: str = 'index.html'):
     if badge_css:
         html = html.replace('</head>', badge_css + '</head>', 1)
 
+    # Schrift Fira Sans direkt einbetten (kein Abruf bei Google nötig, auch offline identisch).
+    # Fehlen die Dateien in fonts/, bleibt der Google-Fonts-Link als Rückfall bestehen.
+    font_dir = Path(__file__).parent / "fonts"
+    font_faces = []
+    import base64 as _b64
+    for weight in (400, 600, 700, 800, 900):
+        ff = font_dir / f"fira-sans-latin-{weight}-normal.woff2"
+        if ff.is_file():
+            font_faces.append(
+                "@font-face{font-family:'Fira Sans';font-style:normal;font-weight:%d;font-display:swap;"
+                "src:url(data:font/woff2;base64,%s) format('woff2');}"
+                % (weight, _b64.b64encode(ff.read_bytes()).decode("ascii")))
+    if len(font_faces) == 5:
+        import re as _re
+        html = _re.sub(r'\s*<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>', '', html)
+        html = html.replace('</head>', '<style>' + ''.join(font_faces) + '</style></head>', 1)
+
     # Skalierung: alle px/rem im CSS an die Deck-Größe koppeln (Basis 1920x1080)
     import re as _re
     def _scale_css(m):
