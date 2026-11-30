@@ -551,6 +551,131 @@ class ThreeColumnsRenderer(SlideRenderer):
         </section>
         '''
 
+class FullPhotoRenderer(SlideRenderer):
+    """Full-width photo slide (randabfallend)"""
+
+    def render(self, data: Dict[str, Any]) -> str:
+        headline = data.get('headline', '')
+        intro = data.get('intro', '')
+        photos = data.get('photos', [])
+        highlight = data.get('highlight', None)
+        badge_text = data.get('badge', DEFAULT_BADGE)
+
+        # Render headline with optional underline
+        headline_html = self.render_headline_with_highlight(headline, highlight) if highlight else self.escape_html(headline)
+
+        # Generate photo HTML - full width
+        photo_html = []
+        for idx, photo in enumerate(photos):
+            path = photo.get('path', '')
+            rotate = photo.get('rotate', 0)
+            photo_html.append(
+                f'<img src="{asset_src("photo", path)}" alt="" class="full-photo" '
+                f'style="transform: rotate({rotate}deg);">'
+            )
+
+        photos_div = '<div class="photos-full">' + ''.join(photo_html) + '</div>'
+
+        text_div = ''
+        if headline or intro:
+            text_div = f'''
+            <div class="photo-text">
+                <h2>{headline_html}</h2>
+                <p class="intro">{self.escape_html(intro)}</p>
+            </div>
+            '''
+
+        return f'''
+        <section class="slide full-photo">
+            <div class="badge-label">{self.escape_html(badge_text)}</div>
+            {photos_div}
+            {text_div}
+        </section>
+        '''
+
+class PhotoGridRenderer(SlideRenderer):
+    """Photo grid layout (2-4 fotos nebeneinander)"""
+
+    def render(self, data: Dict[str, Any]) -> str:
+        headline = data.get('headline', '')
+        intro = data.get('intro', '')
+        photos = data.get('photos', [])
+        highlight = data.get('highlight', None)
+        badge_text = data.get('badge', DEFAULT_BADGE)
+
+        # Render headline with optional underline
+        headline_html = self.render_headline_with_highlight(headline, highlight) if highlight else self.escape_html(headline)
+
+        # Generate photo grid (2-4 columns based on photo count)
+        photo_html = []
+        for idx, photo in enumerate(photos):
+            path = photo.get('path', '')
+            rotate = photo.get('rotate', 0)
+            photo_html.append(
+                f'<div class="grid-photo"><img src="{asset_src("photo", path)}" alt="" '
+                f'style="transform: rotate({rotate}deg);"></div>'
+            )
+
+        cols = min(4, max(2, len(photos)))
+        photos_grid = f'<div class="photos-grid grid-cols-{cols}">' + ''.join(photo_html) + '</div>'
+
+        text_div = ''
+        if headline or intro:
+            text_div = f'''
+            <div class="photo-text">
+                <h2>{headline_html}</h2>
+                <p class="intro">{self.escape_html(intro)}</p>
+            </div>
+            '''
+
+        return f'''
+        <section class="slide photo-grid">
+            <div class="badge-label">{self.escape_html(badge_text)}</div>
+            {text_div}
+            {photos_grid}
+        </section>
+        '''
+
+class PhotoTopRenderer(SlideRenderer):
+    """Photo top, text bottom layout"""
+
+    def render(self, data: Dict[str, Any]) -> str:
+        headline = data.get('headline', '')
+        intro = data.get('intro', '')
+        photos = data.get('photos', [])
+        highlight = data.get('highlight', None)
+        badge_text = data.get('badge', DEFAULT_BADGE)
+
+        # Render headline with optional underline
+        headline_html = self.render_headline_with_highlight(headline, highlight) if highlight else self.escape_html(headline)
+
+        # Generate photo HTML
+        photo_html = []
+        for idx, photo in enumerate(photos):
+            path = photo.get('path', '')
+            rotate = photo.get('rotate', 0)
+            photo_html.append(
+                f'<img src="{asset_src("photo", path)}" alt="" class="photo-top-image" '
+                f'style="transform: rotate({rotate}deg);">'
+            )
+
+        photos_div = '<div class="photos-top">' + ''.join(photo_html) + '</div>'
+
+        text_div = f'''
+        <div class="photo-text-bottom">
+            <h2>{headline_html}</h2>
+            <p class="intro">{self.escape_html(intro)}</p>
+        </div>
+        '''
+
+        return f'''
+        <section class="slide photo-top">
+            <div class="badge-label">{self.escape_html(badge_text)}</div>
+            {photos_div}
+            {text_div}
+        </section>
+        '''
+
 # ============================================================================
 # RENDERER FACTORY
 # ============================================================================
@@ -563,6 +688,9 @@ def get_renderer(layout_type: str) -> SlideRenderer:
         'chart_text': ChartTextRenderer,
         'team_grid': TeamGridRenderer,
         'three_columns': ThreeColumnsRenderer,
+        'full_photo': FullPhotoRenderer,
+        'photo_grid': PhotoGridRenderer,
+        'photo_top': PhotoTopRenderer,
     }
 
     renderer_class = renderers.get(layout_type, TitleSlideRenderer)
@@ -1080,6 +1208,95 @@ HTML_TEMPLATE = '''<!DOCTYPE html>
             height: 100%;
             border-radius: 8px;
             background: white;
+        }}
+
+        /* Full Photo Layout */
+        .slide.full-photo {{
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }}
+
+        .photos-full {{
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }}
+
+        .full-photo {{
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }}
+
+        .slide.full-photo .photo-text {{
+            padding: calc(60 * var(--u)) calc(120 * var(--u));
+            background: white;
+        }}
+
+        /* Photo Grid Layout */
+        .slide.photo-grid {{
+            display: flex;
+            flex-direction: column;
+            gap: calc(30 * var(--u));
+        }}
+
+        .photos-grid {{
+            display: grid;
+            gap: calc(20 * var(--u));
+            flex: 1;
+        }}
+
+        .grid-cols-2 {{ grid-template-columns: 1fr 1fr; }}
+        .grid-cols-3 {{ grid-template-columns: 1fr 1fr 1fr; }}
+        .grid-cols-4 {{ grid-template-columns: 1fr 1fr 1fr 1fr; }}
+
+        .grid-photo {{
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            border-radius: calc(10 * var(--u));
+        }}
+
+        .grid-photo img {{
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }}
+
+        /* Photo Top Layout */
+        .slide.photo-top {{
+            display: flex;
+            flex-direction: column;
+            gap: calc(40 * var(--u));
+        }}
+
+        .photos-top {{
+            flex: 0.6;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }}
+
+        .photo-top-image {{
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }}
+
+        .photo-text-bottom {{
+            flex: 0.4;
         }}
 
         /* Utilities */
