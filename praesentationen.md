@@ -45,8 +45,14 @@ Layouts (`layout:`) und ihre Felder:
 - `wide_photos`: headline, intro, image_position (left/right), photos (Liste mit path und rotate), highlight.
 - `chart_text`: headline, number (große Zahl), subtext, chart_image, chart_position (left/right), highlight.
 - `three_columns`: headline, columns (Liste mit title, icon, items), highlight.
+- `full_photo`: headline, intro (kurze Textzeile), photos (Liste mit path und rotate, genau ein Foto), highlight. Das Foto füllt die ganze Folie randabfallend. Für starke Einzelfotos aus dem Rückblick.
+- `photo_grid`: headline, intro, photos (Liste mit path und rotate, 2 bis 4 Fotos, Spalten ergeben sich aus der Anzahl), highlight. Für Fotos eines Anlasses nebeneinander.
+- `photo_top`: headline, intro, photos (Liste mit path und rotate), highlight. Foto oben (ca. 60 Prozent), Überschrift und Text darunter. Für Screenshots und Illustrationen, die groß wirken sollen.
 - `team_grid`: headline, illustration, people (Liste mit image, name, title), highlight.
 - Auf jeder Folie möglich: badge (Text neben dem Kreis unten rechts, ohne Angabe: Titel der Präsentation), qr_code (URL).
+
+## Abwechslung bei den Layouts
+Nutze nicht mehrmals hintereinander dasselbe Layout. Bei Fotofolgen wechsle zwischen `full_photo`, `photo_grid`, `photo_top` und `wide_photos`. Echte Fotos eher groß (`full_photo`, `photo_top`), Illustrationen und Grafiken eher mit `wide_photos` oder `chart_text`.
 
 ## Bilder
 Bilder werden nur mit dem Dateinamen angegeben (zum Beispiel `kaffee.png`) und liegen im Ordner `assets/`. Fehlt eine Datei, setzt der Generator automatisch einen Platzhalter ein. Die Präsentation lässt sich also immer bauen. Sag der Nutzerin, wenn noch Platzhalter drin sind.
