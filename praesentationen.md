@@ -42,7 +42,7 @@ image_position: left
 ## Hell und dunkel (Modus)
 Jede Folie ist hell (Standard) oder dunkel. Schreibe `mode: dark` in den Folienblock. Soll die ganze Präsentation dunkel sein, schreibe `mode: dark` in den Titel-Block am Anfang. Eine einzelne Folie kann den Modus dann mit `mode: light` wieder wechseln.
 
-Was der Generator im Dunkelmodus automatisch macht: Hintergrund Petrol-Verlauf, Text weiß, Flächen weiß mit 9 Prozent Deckkraft, Hintergrundkreis im Akzent-Verlauf (hellgrün nach türkis), Illustrationen werden weiß gezeichnet, Badges behalten ihre schwarzen Linien auf einer Verlaufsscheibe. Auf Akzent-Flächen ist der Text immer schwarz.
+Was der Generator im Dunkelmodus automatisch macht: Hintergrund Petrol-Verlauf, Text weiß, Flächen weiß mit 9 Prozent Deckkraft, Hintergrundkreis im Akzent-Verlauf (hellgrün nach türkis), Illustrationen werden weiß gezeichnet, Badges behalten ihre schwarzen Linien auf einer Verlaufsscheibe. Auf hellen Akzent-Flächen ist der Text schwarz, im Dunkelmodus weiß auf dunklerem Grün-Türkis.
 
 Dramaturgie: Dunkle Folien für Kapitel, Umfragen, starke Aussagen und den Schluss. Nicht mehr als zwei bis drei helle und dunkle Folien am Stück.
 
@@ -50,7 +50,7 @@ Dramaturgie: Dunkle Folien für Kapitel, Umfragen, starke Aussagen und den Schlu
 Bestehend:
 - `title`: headline, subline, illustration, highlight, optional cta_link + cta_text. Für Titelfolien.
 - `wide_photos`: headline, intro, image_position (left/right), photos (Liste mit path und rotate), highlight.
-- `chart_text`: headline, number (große Zahl), subtext, chart_image, chart_position (left/right), highlight.
+- `chart_text`: number (große Zahl, steht über der Überschrift), headline, chart_image, chart_position (left/right), highlight, optional subtext.
 - `three_columns`: headline, columns (Liste mit title, icon, items), highlight.
 - `full_photo`: headline, intro, photos (genau ein Foto), highlight. Foto randabfallend.
 - `photo_grid`: headline, intro, photos (2 bis 4), highlight.
@@ -61,7 +61,7 @@ Neu in 0.11:
 - `split`: Bild und Text 50/50. headline, intro oder bullets (Liste), illustration oder photo, image_position (left/right), label (kleine Zeile in Farbe, zum Beispiel "Kapitel 2"), size. Mit `size: large` wird daraus die Kapitel- oder Schlussfolie mit großer Überschrift. `chapter` und `closing` sind nur noch Kurznamen dafür.
 - `cards`: zwei bis drei Karten, senkrecht versetzt. headline, cards (Liste mit title, text, badge, accent). Mit `accent: true` färbst du genau die Karte im Verlauf, die hervorgehoben werden soll.
 - `circles`: bis zu vier versetzte Kreise. headline, items (Liste mit title, text, badge), accent (Nummer des Kreises im Verlauf).
-- `numbers`: große Zahlen. headline, items (Liste mit number, label). Die Zahl ist farbig, die Einheit (zum Beispiel %) normal.
+- `numbers`: große Zahlen, jede Zahl samt Einheit in einer anderen Markenfarbe. headline, items (Liste mit number, label).
 - `statement`: zentrierte Aussage. headline, subline, illustration (klein).
 - `steps`: Treppe (2/3 der Breite) neben dem Text (1/3). headline, intro, steps (bis zu fünf, mit title, text, accent), text_position (right/left).
 - `process`: Vorher und nachher als zwei Reihen. headline, before und after (jeweils title und steps als Liste).
@@ -69,8 +69,8 @@ Neu in 0.11:
 - `laptop`: Laptop-Mockup mit Screenshot. headline, intro oder bullets, screenshot, image_position.
 - `portrait`: rundes Porträt, Name und Rolle stehen unter dem Bild. image, name, role, headline, intro, image_position (left/right).
 - `poll`: Umfragefolie. headline (die Frage, zwei Zeilen mit `\n`) und optional label (kleine Zeile in Farbe, zum Beispiel "Frage 1"). Keine Optionen, kein Bild.
-- `wall`: Foto- oder Social-Wall, bis zu acht gleich große Kacheln. headline (optional), photos (Dateinamen), columns (optional).
-- Geändert: `title` mit qr_code legt den Code unten rechts auf die Illustration (illustration_position: left/right). `full_photo` setzt den Text auf eine Box (box_position: bottom-left, bottom-right, top-left, top-right; hell weiß, dunkel dunkel transparent). `team_grid` hat die Überschrift links (1/3) und die Personen rechts (2/3), people_position (left/right). `chart_text` im Dunkelmodus nimmt `chart_image_dark` (eigene Datei) oder hellt das Diagramm automatisch auf.
+- `wall`: Foto- oder Social-Wall, bis zu acht gleich große Kacheln. Die Spalten ergeben sich aus der Anzahl: 1, 2 und 3 Bilder nebeneinander, 4 als 2x2, 5 und 6 in drei Spalten, 7 und 8 in vier Spalten. Eine unvollständige letzte Reihe wird zentriert. headline (optional), photos (Dateinamen), columns (optional, überschreibt die Automatik).
+- Geändert: `title` mit qr_code legt den Code unten rechts auf die Illustration (illustration_position: left/right). `full_photo` setzt den Text auf eine Box (box_position: bottom-left, bottom-right, top-left, top-right; hell weiß, dunkel dunkel transparent). `team_grid` hat die Überschrift links (1/3) und die Personen groß und versetzt verteilt rechts (2/3), people_position (left/right). `chart_text` im Dunkelmodus nimmt `chart_image_dark` (eigene Datei) oder hellt das Diagramm automatisch auf.
 - Veraltet: `photo_top` wird wie `split` mit Foto gebaut. Nutze direkt `split` mit `photo:`.
 
 Auf jeder Folie möglich: `mode` (light/dark), `badge` (Text neben dem Kreis unten rechts, ohne Angabe: Titel der Präsentation), `qr_code` (URL), `circle: off` (blendet den Hintergrundkreis aus, zum Beispiel wenn die Illustration einen eigenen Farbfleck hat).

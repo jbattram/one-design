@@ -106,7 +106,7 @@ def placeholder(kind: str, key: str = "") -> str:
         svg = (f"<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'>{g}"
                f"<circle cx='500' cy='470' r='300' fill='url(#g)'/>"
                f"<path d='M120,640 C250,420 330,760 460,520 S700,300 800,420' fill='none' stroke='#000000' stroke-width='10' stroke-linecap='round'/>"
-               f"<circle cx='800' cy='420' r='26' fill='#b4f000'/>"
+               f"<circle cx='800' cy='420' r='26' fill='#a8db20'/>"
                f"<text x='450' y='830' font-family='Fira Sans, Arial' font-size='44' font-weight='600' text-anchor='middle' fill='#000000'>Illustration folgt</text></svg>")
     elif kind == "chart":
         bars = [0.35, 0.55, 0.45, 0.8, 0.65, 0.95]
@@ -514,9 +514,9 @@ class StepsRenderer(SlideRenderer):
         n = len(steps)
         html = ''
         for i, st in enumerate(steps):
-            h = 260 + i * (300 // (n - 1) if n > 1 else 0)
+            h = 46 + i * (54 // (n - 1) if n > 1 else 0)
             text = f'<p>{self.text(st["text"])}</p>' if st.get('text') else ''
-            html += (f'<div class="step{" accent" if st.get("accent") else ""}" style="height:{h}px">'
+            html += (f'<div class="step{" accent" if st.get("accent") else ""}" style="height:{h}%">'
                      f'<span class="step-nr">{i + 1}</span><h3>{self.text(st.get("title", ""))}</h3>{text}</div>')
         d2 = dict(data); d2.setdefault('intro', data.get('subline', ''))
         text = f'<div class="side-text"><h2>{self.headline(data)}</h2>{self.bullets_or_intro(d2)}</div>'
@@ -1063,7 +1063,8 @@ p.kicker { font-size: 44px; font-weight: 800; color: #02a98a; margin-bottom: 24p
 .wall .wall-tile { grid-column: span 2; }
 
 /* ---------- Runde 5 ---------- */
-.steps-row { align-self: center; }
+.steps-row { align-self: center; height: 560px; width: 100%; max-height: 560px; align-items: flex-end; overflow: hidden; }
+.steps-row .step { min-height: 0; }
 .photos-collage .photo { position: relative; }
 .photos-collage .photo:nth-child(odd) { top: -50px; }
 .photos-collage .photo:nth-child(even) { top: 60px; }
@@ -1137,6 +1138,23 @@ def build_presentation(markdown_path: str, output_path: str = 'index.html'):
                      ('accent_from', '--accent-from'), ('accent_to', '--accent-to')):
         if modes.get(key):
             extra = re.sub(re.escape(var) + r':\s*#[0-9a-fA-F]{6}', f"{var}: {modes[key]}", extra, count=1)
+
+    # Weitere Werte aus BRAND.json (palette, circles) in die CSS einsetzen
+    pal = BRAND.get('palette', {})
+    swap = {'#02a98a': pal.get('text_akzent_hell'), '#2f8f2f': pal.get('akzent_dunkel_von'),
+            '#067a68': pal.get('akzent_dunkel_bis')}
+    for old, new in zip(['#00a99d', '#6f9f0a', '#1b8f55', '#00b389'], pal.get('zahlen_hell', [])):
+        swap[old] = new
+    for old, new in zip(['#02ce9b', '#a8db20', '#5fe0b0', '#7ae8c0'], pal.get('zahlen_dunkel', [])):
+        pass  # Dunkel-Zahlen stimmen mit Akzentfarben überein; nur über BRAND ändern, wenn abweichend
+    for old, new in swap.items():
+        if new and old != new:
+            extra = extra.replace(old, new)
+    circ = BRAND.get('circles', {})
+    if circ.get('opacity_light') is not None:
+        extra = extra.replace('.presentation .slide::before{ opacity: 0.32 !important; }', '')
+        extra = re.sub(r'(\.presentation \.slide::before \{ opacity: )[\d.]+', lambda m: m.group(1) + str(circ['opacity_light']), extra)
+        extra = re.sub(r'(\.presentation \.slide\.dark::before \{ opacity: )[\d.]+', lambda m: m.group(1) + str(circ['opacity_dark']), extra)
     extra += "\n.slide.no-circle::before { display: none; }\n"
     html = html.replace('</style>', extra + '</style>', 1)
     if badge_css:

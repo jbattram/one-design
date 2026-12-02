@@ -1,5 +1,9 @@
 {
-  "brand": { "name": "destination.one", "presentation_name": "one.design", "version": "1.1" },
+  "brand": {
+    "name": "destination.one",
+    "presentation_name": "one.design",
+    "version": "1.1"
+  },
   "colors": {
     "primary": "#a8db20",
     "secondary": "#00cfc0",
@@ -10,9 +14,15 @@
     "gradient_mid": "#c3ebc4",
     "gradient_dark": "#a6e4da"
   },
-  "gradients": { "circle_default": "linear-gradient(135deg, #dcefa6 0%, #c3ebc4 45%, #a6e4da 100%)" },
+  "gradients": {
+    "circle_default": "linear-gradient(135deg, #dcefa6 0%, #c3ebc4 45%, #a6e4da 100%)"
+  },
   "modes": {
-    "light": { "background": "#ffffff", "text": "#000000", "circle": "linear-gradient(135deg, #dcefa6 0%, #c3ebc4 45%, #a6e4da 100%)" },
+    "light": {
+      "background": "#ffffff",
+      "text": "#000000",
+      "circle": "linear-gradient(135deg, #dcefa6 0%, #c3ebc4 45%, #a6e4da 100%)"
+    },
     "dark": {
       "background_from": "#0a6156",
       "background_to": "#022521",
@@ -27,41 +37,122 @@
   },
   "typography": {
     "font_family": "Fira Sans",
-    "font_weights": { "regular": 400, "medium": 600, "bold": 700, "extra_bold": 800, "black": 900 },
+    "font_weights": {
+      "regular": 400,
+      "medium": 600,
+      "bold": 700,
+      "extra_bold": 800,
+      "black": 900
+    },
     "sizes": {
-      "h1_xl": { "size_px": 150, "weight": 900, "line_height": 1.0, "letter_spacing": "-0.5px" },
-      "h1": { "size_px": 108, "weight": 900, "line_height": 1.02, "letter_spacing": "-0.5px" },
-      "h2": { "size_px": 52, "weight": 800, "line_height": 1.3, "letter_spacing": "0px" },
-      "h3": { "size_px": 44, "weight": 800, "line_height": 1.15, "letter_spacing": "0px" },
-      "intro": { "size_px": 48, "weight": 600, "line_height": 1.35, "letter_spacing": "0px" },
-      "body": { "size_px": 28, "weight": 600, "line_height": 1.3, "letter_spacing": "0px" },
-      "label": { "size_px": 20, "weight": 600, "line_height": 1.2, "letter_spacing": "0px" },
-      "small": { "size_px": 18, "weight": 500, "line_height": 1.2, "letter_spacing": "0px" }
+      "h1_xl": {
+        "size_px": 150,
+        "weight": 900,
+        "line_height": 1.0,
+        "letter_spacing": "-0.5px"
+      },
+      "h1": {
+        "size_px": 108,
+        "weight": 900,
+        "line_height": 1.02,
+        "letter_spacing": "-0.5px"
+      },
+      "h2": {
+        "size_px": 52,
+        "weight": 800,
+        "line_height": 1.3,
+        "letter_spacing": "0px"
+      },
+      "h3": {
+        "size_px": 44,
+        "weight": 800,
+        "line_height": 1.15,
+        "letter_spacing": "0px"
+      },
+      "intro": {
+        "size_px": 48,
+        "weight": 600,
+        "line_height": 1.35,
+        "letter_spacing": "0px"
+      },
+      "body": {
+        "size_px": 28,
+        "weight": 600,
+        "line_height": 1.3,
+        "letter_spacing": "0px"
+      },
+      "label": {
+        "size_px": 20,
+        "weight": 600,
+        "line_height": 1.2,
+        "letter_spacing": "0px"
+      },
+      "small": {
+        "size_px": 18,
+        "weight": 500,
+        "line_height": 1.2,
+        "letter_spacing": "0px"
+      }
+    },
+    "usage": {
+      "folie_titel": "900, 150 px (Titelfolie) / 108 px",
+      "folie_ueberschrift": "800, 72 px (Folgefolien)",
+      "unterueberschrift": "800",
+      "text": "600",
+      "hinweis": "onebrain-Angabe 'ca. 44 pt' entspricht auf 1920 px Breite etwa 59 px; verbindlich sind die px-Werte hier"
     }
   },
-  "spacing": { "micro": "8px", "small": "14px", "medium": "28px", "large": "44px", "xl": "60px", "xxl": "90px" },
+  "spacing": {
+    "micro": "8px",
+    "small": "14px",
+    "medium": "28px",
+    "large": "44px",
+    "xl": "60px",
+    "xxl": "90px"
+  },
   "layout": {
     "slide_width": 1920,
     "slide_height": 1080,
-    "padding": { "vertical": "60px", "horizontal": "120px" },
+    "padding": {
+      "vertical": "60px",
+      "horizontal": "120px"
+    },
     "text_to_image_spacing": "60px",
     "between_elements": "28px-44px"
   },
   "circles": {
-    "size_small": "900px", "size_medium": "1100px", "size_large": "1300px",
+    "size_px": "750-900",
+    "opacity_light": 0.32,
+    "opacity_dark": 0.3,
     "gradient": "linear-gradient(135deg, #dcefa6 0%, #c3ebc4 45%, #a6e4da 100%)",
-    "opacity": 1.0, "z_index": 0
+    "z_index": 0,
+    "position": "angeschnitten am Folienrand, Ecke und Größe wechseln von Folie zu Folie, darf Titel überlappen"
   },
-  "neon_line": { "color": "#a8db20", "stroke_width": "32px", "opacity": 1.0, "glow_filter": true, "glow_stddeviation": 2 },
+  "neon_line": {
+    "color": "#a8db20",
+    "stroke_width": "32px",
+    "opacity": 1.0,
+    "glow_filter": true,
+    "glow_stddeviation": 2
+  },
   "badge": {
-    "size": "120px", "position": "bottom-right", "offset_x": "30px", "offset_y": "30px",
-    "logo_size": "60px", "title_size": "24px", "subtitle_size": "18px"
+    "size": "100px",
+    "position": "bottom-right",
+    "offset_x": "30px",
+    "offset_y": "30px",
+    "logo_size": "60px",
+    "title_size": "24px",
+    "subtitle_size": "18px"
   },
   "illustrations": {
     "style": "one-lime-line",
     "line_color": "#000000",
     "gradient": "linear-gradient(135deg, #dcefa6 0%, #c3ebc4 45%, #a6e4da 100%)",
-    "sizes": { "icon": "80px-200px", "medium": "300px-600px", "badge": "120px-150px" },
+    "sizes": {
+      "icon": "80px-200px",
+      "medium": "300px-600px",
+      "badge": "120px-150px"
+    },
     "standard_px": 1024,
     "background": "transparent or white",
     "file_names": "badge-<thema>.png, illu-<thema>.png",
@@ -71,7 +162,11 @@
   "responsive": {
     "primary_viewport": "1920x1080",
     "preview_scale": 0.5,
-    "breakpoints": { "desktop": 1920, "tablet": 1024, "mobile": 768 }
+    "breakpoints": {
+      "desktop": 1920,
+      "tablet": 1024,
+      "mobile": 768
+    }
   },
   "quality_checklist": [
     "Überschrift: 108px oder 150px (Titel), 72px auf Folgefolien",
@@ -87,5 +182,43 @@
     "Bilder und Illustrationen mit 1024 px, sonst wirken sie weich",
     "Asymmetrisches Layout, nicht symmetrisch",
     "Wenig Text, keine unklaren Abkürzungen, keine Versprechen"
-  ]
+  ],
+  "_hinweis": "Einzige Quelle für CD-Werte (Stand 0.12). ANLEITUNG, praesentationen.md, Skills und onebrain verweisen hierher. Generator liest Farben, Kreise und Badge von hier.",
+  "palette": {
+    "hellgruen": "#a8db20",
+    "tuerkis": "#00cfc0",
+    "kreis_von": "#dcefa6",
+    "kreis_mitte": "#c3ebc4",
+    "kreis_bis": "#a6e4da",
+    "text_akzent_hell": "#02a98a",
+    "dunkel_hellgruen": "#93c01c",
+    "dunkel_tuerkis": "#02ce9b",
+    "akzent_dunkel_von": "#2f8f2f",
+    "akzent_dunkel_bis": "#067a68",
+    "petrol_von": "#0a6156",
+    "petrol_bis": "#022521",
+    "zahlen_hell": [
+      "#00a99d",
+      "#6f9f0a",
+      "#1b8f55",
+      "#00b389"
+    ],
+    "zahlen_dunkel": [
+      "#02ce9b",
+      "#a8db20",
+      "#5fe0b0",
+      "#7ae8c0"
+    ],
+    "regel": "Keine weiteren Farben, kein Blau. Farbiger Text nur in den Tönen text_akzent_hell / zahlen_*; Türkis #00cfc0 nie als Text auf Weiß."
+  },
+  "rules": {
+    "modes": "hell (Standard, weiß) und dunkel (Petrol-Verlauf) sind beide CD; Dunkelfolien für Kapitel, Umfragen, starke Aussagen, Schluss",
+    "flaechen": "flach: keine Rahmen, Schatten oder runden Ecken (Ausnahme Laptop, Porträt). Keine Polaroid-Collagen, keine Fähnchen",
+    "text_auf_akzent": "hell: schwarz; dunkel: weiß auf dunklem Akzent-Verlauf",
+    "highlight": "pro Folie genau ein Schlüsselwort mit Kreidestrich (Neon-Strich)",
+    "versalien": "keine",
+    "akzent": "höchstens ein Verlaufs-Akzent pro Folie",
+    "farbiger_text": "erlaubt in dunkleren Tönen (palette.text_akzent_hell, zahlen_*)",
+    "bullets": "eckig"
+  }
 }

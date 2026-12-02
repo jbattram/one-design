@@ -10,10 +10,11 @@ Frage zuerst, was gebaut werden soll, und lies dann nur die passende Anleitung:
 Prüfe beim Start die Datei `VERSION`. Sag der Nutzerin, welche Version du benutzt.
 
 ## Marke (gilt für alles)
-- Farben: Hellgrün #a8db20, Türkis #00cfc0, Text schwarz, Hintergrund weiß. Große, weiche Verlaufskreise (Hellgrün nach Türkis) als Gestaltungselement.
-- Dunkelmodus (`mode: dark`): Hintergrund Petrol-Verlauf (#0a6156 nach #022521), Text weiß, Akzent-Verlauf #93c01c nach #02ce9b, Flächen weiß mit 9 Prozent Deckkraft. Auf Akzent-Flächen ist der Text schwarz. Illustrationen werden weiß gezeichnet, Badges behalten schwarze Linien. Die Werte stehen in `BRAND.json` unter `modes`.
+`BRAND.json` ist die einzige Quelle für Farben, Größen, Kreise und Badge. Wenn hier etwas anders steht, gilt BRAND.json. Hell und dunkel sind beide Corporate Design. Folien sind flach: keine Polaroid-Collagen, Fähnchen, Schatten oder Rahmen.
+- Farben: Hellgrün #a8db20, Türkis #00cfc0, Text schwarz, Hintergrund weiß. Große, weiche, transparente Verlaufskreise (750 bis 900 px, Deckkraft 0,32) als Gestaltungselement. Farbiger Text nur in den dunkleren Tönen aus `palette`, nie Türkis #00cfc0 auf Weiß, kein Blau.
+- Dunkelmodus (`mode: dark`): Hintergrund Petrol-Verlauf (#0a6156 nach #022521), Text weiß, Akzent-Verlauf #93c01c nach #02ce9b, Flächen weiß mit 9 Prozent Deckkraft. Auf hellen Akzent-Flächen ist der Text schwarz, im Dunkelmodus weiß auf einem dunkleren Grün-Türkis-Verlauf. Illustrationen werden weiß gezeichnet, Badges behalten schwarze Linien. Die Werte stehen in `BRAND.json` unter `modes`.
 - Flächen: keine Rahmen, keine Linien, keine runden Ecken (Ausnahmen: Laptop-Mockup und Porträt). Pro Folie höchstens ein Verlaufs-Akzent.
-- Schrift: Fira Sans. Überschriften schwer (Black oder ExtraBold), linksbündig. Fließtext Medium.
+- Schrift: Fira Sans. Überschriften schwer (Black oder ExtraBold), linksbündig. Fließtext 600 (halbfett). Verbindliche Größen und Gewichte stehen in `BRAND.json`.
 - Unterstreichung: neongrüner Kreidestrich bei dem wichtigsten Schlüsselwort.
 - Keine Versalien.
 - Layout, Farben, Schrift und Abstände sind im Werkzeug festgelegt. Wünsche dazu nicht selbst umsetzen, sondern der Nutzerin sagen, dass das eine Änderung am Generator braucht.
