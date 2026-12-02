@@ -11,7 +11,9 @@ Prüfe beim Start die Datei `VERSION`. Sag der Nutzerin, welche Version du benut
 
 ## Marke (gilt für alles)
 - Farben: Hellgrün #a8db20, Türkis #00cfc0, Text schwarz, Hintergrund weiß. Große, weiche Verlaufskreise (Hellgrün nach Türkis) als Gestaltungselement.
-- Schrift: Fira Sans. Überschriften schwer (Black), linksbündig, schwarz.
+- Dunkelmodus (`mode: dark`): Hintergrund Petrol-Verlauf (#0a6156 nach #022521), Text weiß, Akzent-Verlauf #93c01c nach #02ce9b, Flächen weiß mit 9 Prozent Deckkraft. Auf Akzent-Flächen ist der Text schwarz. Illustrationen werden weiß gezeichnet, Badges behalten schwarze Linien. Die Werte stehen in `BRAND.json` unter `modes`.
+- Flächen: keine Rahmen, keine Linien, keine runden Ecken (Ausnahmen: Laptop-Mockup und Porträt). Pro Folie höchstens ein Verlaufs-Akzent.
+- Schrift: Fira Sans. Überschriften schwer (Black oder ExtraBold), linksbündig. Fließtext Medium.
 - Unterstreichung: neongrüner Kreidestrich bei dem wichtigsten Schlüsselwort.
 - Keine Versalien.
 - Layout, Farben, Schrift und Abstände sind im Werkzeug festgelegt. Wünsche dazu nicht selbst umsetzen, sondern der Nutzerin sagen, dass das eine Änderung am Generator braucht.
@@ -21,16 +23,18 @@ Prüfe beim Start die Datei `VERSION`. Sag der Nutzerin, welche Version du benut
 - Produkte: one.data, one.web, one.pages, one.intelligence, one.compute (one. = Produktkategorie). one.intelligence nie abkürzen.
 - Kund:innen mit "ihr/euch", Einzelne mit "du". Gendern mit Doppelpunkt (Kund:innen).
 - Ton: nahbar, zukunftsgewandt, bildhaft, mit Haltung. Konkreter Nutzen statt Buzzwords.
-- Wenig Text, viel Luft. Zahlen ohne Quelle als Beobachtung kennzeichnen.
+- Wenig Text, viel Luft. Keine unklaren Abkürzungen, keine Versprechen. Zahlen ohne Quelle als Beobachtung kennzeichnen.
 - Keine Fakten über destination.one erfinden. Fehlt etwas, frage nach.
 
 ## Illustrationen (One Lime Line)
 Stil: eine einzige durchgehende schwarze Linie auf einer organischen Farbfläche im Verlauf Hellgrün (#a8db20) nach Türkis (#00cfc0), die Farbfläche leicht nach rechts versetzt, weißer Hintergrund. Es gibt zwei Bildarten, Standard und Badge. Die Prompt-Vorlagen stehen in `limeline.py`. Pro Illustration schreibst du nur eine kurze, konkret zeichenbare Motiv-Beschreibung auf Englisch (z. B. "a key and a keyhole"). Abstrakte Begriffe übersetzt du in einen Gegenstand.
 
-Bilder liegen als Dateien im Ordner `assets/`. Fehlen sie, setzt der Generator automatisch Platzhalter ein, so dass sich alles immer bauen lässt.
+Größe 1024 Pixel, transparenter oder weißer Hintergrund. Dateinamen `badge-<thema>.png` und `illu-<thema>.png`.
+
+Bilder liegen als Dateien im Ordner `assets/`. Fehlen sie, setzt der Generator automatisch Platzhalter ein ("Illustration folgt", "Foto folgt", "Mockup folgt"), so dass sich alles immer bauen lässt.
 
 ## Ordner
 - `build.py`, `BRAND.json`, `neon-line.svg`, `limeline.py`: Werkzeuge, nicht verändern
 - `assets/`: Bilder
 - `decks/<name>/`: pro Präsentation eine Markdown-Datei und die fertige HTML-Datei
-- `beispiel/`: kleine Beispiel-Präsentation zum Ausprobieren (`beispiel/beispiel-praesentation.md`)
+- `beispiel/`: Beispiele zum Ausprobieren (`beispiel/beispiel-praesentation.md` klein, `beispiel/beispiel-0.11.md` mit allen Layouts, hell und dunkel)
