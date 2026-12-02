@@ -1155,6 +1155,8 @@ def build_presentation(markdown_path: str, output_path: str = 'index.html'):
         extra = extra.replace('.presentation .slide::before{ opacity: 0.32 !important; }', '')
         extra = re.sub(r'(\.presentation \.slide::before \{ opacity: )[\d.]+', lambda m: m.group(1) + str(circ['opacity_light']), extra)
         extra = re.sub(r'(\.presentation \.slide\.dark::before \{ opacity: )[\d.]+', lambda m: m.group(1) + str(circ['opacity_dark']), extra)
+    if modes.get('surface'):
+        extra = re.sub(r'--card-dark:\s*rgba\([^)]*\)', f"--card-dark: {modes['surface']}", extra, count=1)
     extra += "\n.slide.no-circle::before { display: none; }\n"
     html = html.replace('</style>', extra + '</style>', 1)
     if badge_css:

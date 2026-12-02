@@ -42,7 +42,7 @@ image_position: left
 ## Hell und dunkel (Modus)
 Jede Folie ist hell (Standard) oder dunkel. Schreibe `mode: dark` in den Folienblock. Soll die ganze Präsentation dunkel sein, schreibe `mode: dark` in den Titel-Block am Anfang. Eine einzelne Folie kann den Modus dann mit `mode: light` wieder wechseln.
 
-Was der Generator im Dunkelmodus automatisch macht: Hintergrund Petrol-Verlauf, Text weiß, Flächen weiß mit 9 Prozent Deckkraft, Hintergrundkreis im Akzent-Verlauf (hellgrün nach türkis), Illustrationen werden weiß gezeichnet, Badges behalten ihre schwarzen Linien auf einer Verlaufsscheibe. Auf hellen Akzent-Flächen ist der Text schwarz, im Dunkelmodus weiß auf dunklerem Grün-Türkis.
+Was der Generator im Dunkelmodus automatisch macht: Hintergrund Petrol-Verlauf, Text weiß, Flächen schwarz mit 28 Prozent Deckkraft, Hintergrundkreis im Akzent-Verlauf (hellgrün nach türkis), Illustrationen werden weiß gezeichnet, Badges behalten ihre schwarzen Linien auf einer Verlaufsscheibe. Auf hellen Akzent-Flächen ist der Text schwarz, im Dunkelmodus weiß auf dunklerem Grün-Türkis.
 
 Dramaturgie: Dunkle Folien für Kapitel, Umfragen, starke Aussagen und den Schluss. Nicht mehr als zwei bis drei helle und dunkle Folien am Stück.
 

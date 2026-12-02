@@ -29,7 +29,7 @@
       "accent_from": "#93c01c",
       "accent_to": "#02ce9b",
       "text": "#ffffff",
-      "surface": "rgba(255,255,255,0.09)",
+      "surface": "rgba(0,0,0,0.28)",
       "circle_opacity": 0.45,
       "illustration_lines": "white",
       "badge_lines": "black"
